@@ -52,5 +52,41 @@
     "order": 4,
     "permalink": "/matematicas/matrices-e-imagenes/",
     "notion_id": "3e6096eb432f81bb854ad5843721bb35"
+  },
+  {
+    "source": "notion/01 Matemáticas/05 Álgebra lineal y transformaciones.md",
+    "target": "matematicas/05-algebra-lineal-y-transformaciones.md",
+    "title": "05 · Álgebra lineal: productos, transformaciones y cambios de base",
+    "parent": "01 · Matemáticas",
+    "order": 5,
+    "permalink": "/matematicas/algebra-lineal-y-transformaciones/",
+    "notion_id": null
+  },
+  {
+    "source": "notion/01 Matemáticas/06 Funciones de varias variables y derivadas.md",
+    "target": "matematicas/06-funciones-de-varias-variables-y-derivadas.md",
+    "title": "06 · Funciones de varias variables, límites y derivadas",
+    "parent": "01 · Matemáticas",
+    "order": 6,
+    "permalink": "/matematicas/funciones-de-varias-variables-y-derivadas/",
+    "notion_id": null
+  },
+  {
+    "source": "notion/01 Matemáticas/07 Gradientes y regla de la cadena.md",
+    "target": "matematicas/07-gradientes-y-regla-de-la-cadena.md",
+    "title": "07 · Gradientes y regla de la cadena",
+    "parent": "01 · Matemáticas",
+    "order": 7,
+    "permalink": "/matematicas/gradientes-y-regla-de-la-cadena/",
+    "notion_id": null
+  },
+  {
+    "source": "notion/01 Matemáticas/08 Probabilidad y estadística.md",
+    "target": "matematicas/08-probabilidad-y-estadistica.md",
+    "title": "08 · Probabilidad y estadística",
+    "parent": "01 · Matemáticas",
+    "order": 8,
+    "permalink": "/matematicas/probabilidad-y-estadistica/",
+    "notion_id": null
   }
 ]
