@@ -11,7 +11,7 @@ Al terminar esta clase podrás:
 ## 1. Un píxel como número
 Imagina una pequeña imagen en escala de grises. Cada píxel almacena una intensidad: valores bajos se ven oscuros y valores altos se ven claros. En una representación frecuente de **8 bits sin signo**, cada intensidad es un entero entre **0 y 255**. Este intervalo corresponde a esa representación concreta; no es una regla universal para todas las imágenes.
 Por ejemplo, una fila de cuatro píxeles podría ser:
-```plain text
+```text
 [0, 40, 120, 255]
 ```
 El primero es negro, el último es blanco y los otros dos son tonos intermedios. Todavía no necesitamos una cámara ni una red neuronal: basta con pensar en números.
@@ -20,15 +20,15 @@ El primero es negro, el último es blanco y los otros dos son tonos intermedios.
 Una variable no tiene por sí sola un intervalo permitido. El contexto lo establece: si `x` representa una intensidad de 8 bits, entonces `x` debe ser un entero entre 0 y 255.
 ### Compruébalo a mano
 Si una fila es `[0, 40, 120, 255]`, sustituye `x` por cada valor y calcula `x + 30`:
-```plain text
+```text
 [30, 70, 150, 285]
 ```
 El último resultado es matemáticamente correcto, pero **285 no cabe en una intensidad de 8 bits**. Este detalle nos llevará a definir una función apropiada.
 ## 3. Una función es una regla
 Una **función** asigna una salida a cada entrada permitida. Para aumentar el brillo de una intensidad de 8 bits en 30 unidades, podemos definir:
-```plain text
-f(x) = min(x + 30, 255)
-```
+$$
+f(x) = \min(x + 30,\ 255)
+$$
 `min(a, b)` selecciona el menor de los dos números. Así, cualquier resultado que supere 255 se limita a 255. A esta operación la llamaremos **recorte** o *clipping*.
 <table header-row="true">
 <tr>

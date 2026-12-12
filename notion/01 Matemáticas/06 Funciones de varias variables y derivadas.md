@@ -10,20 +10,20 @@
 - Aproximar derivadas en una imagen con diferencias finitas y usarlas para encontrar bordes.
 ## 1. Una imagen como función de dos variables
 En la clase 01, f(x) recibía **una** entrada. Muchas cantidades dependen de más de una. Una imagen en escala de grises asigna una intensidad a cada posición:
-```plain text
-I(fila, columna) = intensidad en esa posición
-```
+$$
+I(\text{fila}, \text{columna}) = \text{intensidad en esa posición}
+$$
 I es una **función de dos variables**. Su dominio son las posiciones válidas de la clase 02 y su rango, las intensidades que realmente aparecen. Lo mismo vale para la temperatura de una placa, T(x, y), o para el error de un modelo que depende de muchos parámetros.
 Una función de dos variables puede visualizarse como un **relieve**: el plano es el suelo y la intensidad es la altura. Las zonas claras son montañas y las oscuras, valles. Un borde, como el contorno de un objeto, es un acantilado: un lugar donde la altura cambia bruscamente.
 ## 2. Tasa de cambio media
 Volvamos a una sola variable con f(x) = x². ¿Cuánto cambia f cuando x pasa de 2 a 3?
-```plain text
-(f(3) − f(2)) / (3 − 2) = (9 − 4) / 1 = 5
-```
+$$
+\frac{f(3) - f(2)}{3 - 2} = \frac{9 - 4}{1} = 5
+$$
 Es la **tasa de cambio media** en ese intervalo: la pendiente de la recta que une los puntos (2, 4) y (3, 9). Si el intervalo tiene ancho h, la expresión general es:
-```plain text
-(f(2 + h) − f(2)) / h
-```
+$$
+\frac{f(2 + h) - f(2)}{h}
+$$
 ## 3. Límite: ¿a qué valor se acerca?
 Calculemos esa expresión con intervalos cada vez más pequeños:
 <table header-row="true">
@@ -49,9 +49,9 @@ Calculemos esa expresión con intervalos cada vez más pequeños:
 </tr>
 </table>
 Los valores se acercan a 4. Decimos que el **límite** de la expresión, cuando h tiende a 0, es 4. Podemos confirmarlo con álgebra:
-```plain text
-(f(2 + h) − f(2)) / h = ((2 + h)² − 4) / h = (4h + h²) / h = 4 + h
-```
+$$
+\frac{f(2 + h) - f(2)}{h} = \frac{(2 + h)^2 - 4}{h} = \frac{4h + h^2}{h} = 4 + h
+$$
 Cuando h se acerca a 0, 4 + h se acerca a 4. Observa que **no** sustituimos h = 0 en la expresión original: dividir entre cero no está definido. El límite describe hacia dónde va la expresión, no su valor en ese punto.
 ## 4. La derivada
 La **derivada** de f en un punto es ese límite: la tasa de cambio **instantánea**. Se escribe f′(x) o df/dx. Geométricamente es la pendiente de la recta tangente a la gráfica.
@@ -87,19 +87,21 @@ Con la regla de la potencia, (x²)′ = 2x, y en x = 2 da 4, como encontramos co
 **Interpretación del signo:** si f′(x) > 0, la función crece al aumentar x; si f′(x) < 0, decrece; si f′(x) = 0, está momentáneamente plana, como en la cima de una colina o el fondo de un valle. Esta última idea es la que usaremos para buscar el error mínimo de un modelo.
 ## 5. Derivadas parciales
 Con dos variables podemos preguntar cuánto cambia la función si movemos **solo una** de ellas. Esa es la **derivada parcial**. Para g(x, y) = x² + 3y:
-```plain text
-∂g/∂x = 2x     (y se trata como constante)
-∂g/∂y = 3      (x se trata como constante)
-```
+$$
+\begin{aligned}
+\frac{\partial g}{\partial x} &= 2x && \text{($y$ se trata como constante)} \\
+\frac{\partial g}{\partial y} &= 3 && \text{($x$ se trata como constante)}
+\end{aligned}
+$$
 En el punto (1, 4): ∂g/∂x = 2 y ∂g/∂y = 3. Si damos un paso pequeño en dirección x, g sube aproximadamente el doble del paso; si lo damos en dirección y, sube el triple.
 ## 6. Derivadas en una imagen: diferencias finitas
 Una imagen digital no está definida entre píxeles, así que no podemos hacer h tan pequeño como queramos: el paso mínimo es **un píxel**. En lugar del límite usamos una **diferencia finita**:
-```plain text
+```text
 diferencia hacia adelante:  I[f][c + 1] − I[f][c]
 diferencia central:         (I[f][c + 1] − I[f][c − 1]) / 2
 ```
 Ambas aproximan la derivada parcial respecto de la columna. Para la fila [10, 10, 10, 200, 200, 200], las diferencias hacia adelante son:
-```plain text
+```text
 [0, 0, 190, 0, 0]
 ```
 Donde la imagen es plana la diferencia vale 0. El valor grande, 190, señala el **borde** entre la zona oscura y la clara. La diferencia central reparte ese salto entre dos posiciones: [0, 95, 95, 0].

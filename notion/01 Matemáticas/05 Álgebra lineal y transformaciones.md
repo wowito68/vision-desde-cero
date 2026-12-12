@@ -10,44 +10,47 @@
 - Expresar un vector en otra base y reconocer cuándo una conversión de color es solo un cambio de coordenadas.
 ## 1. El producto punto: una suma ponderada
 En la clase 03 sumamos vectores componente a componente. El **producto punto** hace algo distinto: multiplica las componentes que ocupan la misma posición y suma los resultados. Para a = (a₁, a₂, a₃) y b = (b₁, b₂, b₃):
-```plain text
-a · b = a₁b₁ + a₂b₂ + a₃b₃
-```
+$$
+a \cdot b = a_1 b_1 + a_2 b_2 + a_3 b_3
+$$
 El resultado es **un número**, no un vector. Solo está definido cuando ambos vectores tienen la misma cantidad de componentes.
 Un uso inmediato: convertir un color RGB a una intensidad de gris. Una convención clásica, la del estándar ITU-R BT.601, pondera más el verde porque el ojo humano es más sensible a él:
-```plain text
-pesos = (0.299, 0.587, 0.114)
-color = (200, 100, 50)
-
-pesos · color = 0.299·200 + 0.587·100 + 0.114·50
-              = 59.8 + 58.7 + 5.7
-              = 124.2
-```
+$$
+\begin{aligned}
+\text{pesos} &= (0.299,\ 0.587,\ 0.114) \\
+\text{color} &= (200,\ 100,\ 50) \\[4pt]
+\text{pesos} \cdot \text{color} &= 0.299 \cdot 200 + 0.587 \cdot 100 + 0.114 \cdot 50 \\
+&= 59.8 + 58.7 + 5.7 \\
+&= 124.2
+\end{aligned}
+$$
 Los pesos suman 1, así que un color gris puro como (90, 90, 90) conserva su intensidad: 90. Otras bibliotecas usan pesos distintos o aplican primero una corrección gamma; por eso dos programas pueden dar grises ligeramente diferentes para la misma imagen.
 ### Compruébalo a mano
 Calcula (1, 2, 3) · (4, 0, −1). Debe darte 4 + 0 − 3 = 1.
 ## 2. Matriz por vector: varios productos punto a la vez
 Si apilamos varios vectores de pesos como filas de una matriz, multiplicar esa matriz por un vector calcula **un producto punto por fila**. Para una matriz M de 2 × 2 y un vector v de 2 componentes:
-```plain text
-M = [ m₁₁  m₁₂ ]      v = [ x ]
-    [ m₂₁  m₂₂ ]          [ y ]
-
-M v = [ m₁₁·x + m₁₂·y ]
-      [ m₂₁·x + m₂₂·y ]
-```
+$$
+M = \begin{bmatrix} m_{11} & m_{12} \\ m_{21} & m_{22} \end{bmatrix}
+\qquad
+v = \begin{bmatrix} x \\ y \end{bmatrix}
+\qquad
+M v = \begin{bmatrix} m_{11} x + m_{12} y \\ m_{21} x + m_{22} y \end{bmatrix}
+$$
 Regla de dimensiones: una matriz de m × n solo puede multiplicar a un vector de n componentes, y el resultado tiene m componentes. Las columnas de la matriz deben coincidir con el largo del vector.
 ## 3. Matrices como transformaciones de coordenadas
 En la clase 02 ubicamos píxeles con coordenadas. Una matriz puede **mover** esas coordenadas. Trabajaremos con el plano matemático habitual: x crece a la derecha y y crece hacia arriba.
 **Escalar al doble:**
-```plain text
-S = [ 2  0 ]      S · (3, 1) = (2·3 + 0·1, 0·3 + 2·1) = (6, 2)
-    [ 0  2 ]
-```
+$$
+S = \begin{bmatrix} 2 & 0 \\ 0 & 2 \end{bmatrix}
+\qquad
+S \cdot (3, 1) = (2 \cdot 3 + 0 \cdot 1,\ 0 \cdot 3 + 2 \cdot 1) = (6, 2)
+$$
 **Rotar 90° en sentido antihorario:**
-```plain text
-R = [ 0  -1 ]     R · (3, 1) = (0·3 − 1·1, 1·3 + 0·1) = (−1, 3)
-    [ 1   0 ]
-```
+$$
+R = \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}
+\qquad
+R \cdot (3, 1) = (0 \cdot 3 - 1 \cdot 1,\ 1 \cdot 3 + 0 \cdot 1) = (-1, 3)
+$$
 Una forma útil de leer cualquier matriz de 2 × 2: su **primera columna** dice adónde va el vector (1, 0) y su **segunda columna** dice adónde va (0, 1). En R, (1, 0) va a (0, 1) y (0, 1) va a (−1, 0): eso es exactamente un giro de 90°.
 **Cuidado con los ejes de una imagen.** En una matriz de píxeles la fila crece **hacia abajo**. Si aplicas R a coordenadas (columna, fila) sin cambiar la convención, el giro se verá en sentido horario en pantalla. La matriz no está mal; cambió el significado de los ejes. Declara siempre qué convención usas.
 Las matrices de 2 × 2 no pueden expresar una **traslación** (mover todos los puntos 5 unidades a la derecha), porque siempre dejan fijo el origen. Más adelante usaremos coordenadas homogéneas, con matrices de 3 × 3, para incluir traslaciones; es la base de las transformaciones afines y de las homografías.
@@ -55,23 +58,24 @@ Las matrices de 2 × 2 no pueden expresar una **traslación** (mover todos los p
 Si primero escalamos con S y después rotamos con R, aplicamos R(S v). Ese resultado es igual a (RS) v, donde RS es el **producto matricial**. Cada entrada de RS es el producto punto de una fila de R con una columna de S.
 Regla de dimensiones: (m × n) por (n × p) da (m × p). Las dimensiones **internas** deben coincidir. Por eso, en la clase 04, una matriz 2 × 3 y otra 3 × 2 no podían sumarse por elemento, pero sí pueden multiplicarse: el resultado es 2 × 2.
 El orden importa. Con estas dos matrices:
-```plain text
-A = [ 1  2 ]     B = [ 1  0 ]
-    [ 0  1 ]         [ 3  1 ]
-
-AB = [ 7  2 ]    BA = [ 1  2 ]
-     [ 3  1 ]         [ 3  7 ]
-```
+$$
+A = \begin{bmatrix} 1 & 2 \\ 0 & 1 \end{bmatrix}
+\qquad
+B = \begin{bmatrix} 1 & 0 \\ 3 & 1 \end{bmatrix}
+\qquad
+AB = \begin{bmatrix} 7 & 2 \\ 3 & 1 \end{bmatrix}
+\qquad
+BA = \begin{bmatrix} 1 & 2 \\ 3 & 7 \end{bmatrix}
+$$
 AB y BA son distintas. Algunas parejas sí conmutan, como S y R arriba: escalar uniformemente y rotar dan lo mismo en cualquier orden. Pero no lo supongas sin comprobarlo.
 En NumPy, `A * B` es el producto **por elemento** de la clase 04; el producto matricial se escribe `A @ B`. Confundirlos es uno de los errores más comunes al empezar.
 ## 5. Cambio de base: otras coordenadas para el mismo vector
 Cuando escribimos v = (3, 1) suponemos la base estándar: v = 3·(1, 0) + 1·(0, 1). Pero podríamos describir el mismo vector con otros dos vectores de referencia, por ejemplo b₁ = (1, 1) y b₂ = (1, −1). Buscamos números c₁ y c₂ tales que:
-```plain text
-c₁·(1, 1) + c₂·(1, −1) = (3, 1)
-
-c₁ + c₂ = 3
-c₁ − c₂ = 1
-```
+$$
+c_1 \cdot (1, 1) + c_2 \cdot (1, -1) = (3, 1)
+\quad\Longrightarrow\quad
+\begin{cases} c_1 + c_2 = 3 \\ c_1 - c_2 = 1 \end{cases}
+$$
 Sumando las ecuaciones, 2c₁ = 4, así que c₁ = 2 y c₂ = 1. En la base {b₁, b₂} el **mismo** vector tiene coordenadas (2, 1). El vector no cambió; cambió el sistema de referencia con el que lo describimos.
 Si colocamos b₁ y b₂ como columnas de una matriz B, la relación es v = B c. Para que el cambio de base funcione, los vectores de la base deben ser **linealmente independientes**: ninguno puede obtenerse escalando o combinando a los demás. (1, 2) y (2, 4) no sirven como base del plano, porque el segundo es el doble del primero.
 **En visión por computadora** este patrón aparece en todas partes. Pasar de RGB a una representación de luminancia y diferencias de color (como YCbCr, que usa JPEG) es, salvo una constante sumada, una matriz de 3 × 3 aplicada a cada píxel. Cambiar la base no añade información: la reorganiza para que algo importante, como el brillo, quede en una sola coordenada.
