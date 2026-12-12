@@ -33,7 +33,7 @@ En el plano cartesiano habitual, x aumenta hacia la derecha e y hacia arriba. Un
 Para pasar de (fila, columna) a una convención gráfica con el mismo origen y eje vertical hacia abajo, usamos x = columna, y = fila. Si la gráfica usa origen inferior izquierdo y eje vertical hacia arriba, para una imagen de altura H indexada desde cero usamos x = columna, y = H - 1 - fila.
 ## 2. Una imagen diminuta
 Considera esta imagen de **3 filas y 4 columnas** en escala de grises:
-```plain text
+```text
          columna 0   1   2   3
 fila 0           0  40  80 120
 fila 1          20  60 100 140
@@ -45,7 +45,7 @@ Si escribimos I(f, c) para la intensidad de la fila f y la columna c, entonces I
 Para una imagen de altura H y anchura W, una posición (f, c) es válida si 0 ≤ f \< H y 0 ≤ c \< W. En el ejemplo, (2, 3) es válido y vale 150; (3, 2) no lo es. El índice máximo de fila es H - 1, no H.
 ## 3. Una gráfica de una fila
 Tomemos la fila 1: \[20, 60, 100, 140\]. Podemos graficar los pares (columna, intensidad):
-```plain text
+```text
 (0, 20), (1, 60), (2, 100), (3, 140)
 ```
 Esta gráfica tiene una sola coordenada espacial en el eje horizontal. El eje vertical muestra el **valor** del píxel, no su fila. La fila ya quedó fijada en 1. El aumento constante de 40 unidades entre columnas produce una recta en la gráfica; no significa que los píxeles formen una diagonal dentro de la imagen.

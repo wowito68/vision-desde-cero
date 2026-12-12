@@ -13,18 +13,20 @@ Un **vector** es una colección ordenada de números. Por ejemplo, p = (120, 80,
 El orden importa: (255, 0, 0) y (0, 0, 255) tienen los mismos números, pero representan colores diferentes. Algunas bibliotecas trabajan con BGR en vez de RGB; siempre hay que revisar la convención de la herramienta.
 ## 2. Suma y multiplicación por un escalar
 Las operaciones se realizan componente a componente:
-```plain text
-(10, 20, 30) + (2, 3, 4) = (12, 23, 34)
-2 · (10, 20, 30) = (20, 40, 60)
-```
+$$
+\begin{aligned}
+(10, 20, 30) + (2, 3, 4) &= (12, 23, 34) \\
+2 \cdot (10, 20, 30) &= (20, 40, 60)
+\end{aligned}
+$$
 Como ejemplo de iluminación, sumemos (30, 30, 30) al color (120, 80, 40). Obtendremos (150, 110, 70). Si un canal supera 255, debemos decidir cómo manejarlo; para una salida RGB de 8 bits podemos recortarlo a 255, igual que en la clase 01.
 La multiplicación por 0.5 produce (60, 40, 20) en este caso. Para vectores generales, el resultado puede incluir decimales; una imagen de 8 bits necesita una regla adicional de redondeo y conversión. No confundamos la operación matemática con la codificación final.
 ## 3. Magnitud y distancia
 La **magnitud euclidiana** de un vector v = (a, b, c) es \|\|v\|\| = √(a² + b² + c²). Por ejemplo, \|\|(3, 4, 0)\|\| = 5. Esta fórmula generaliza el teorema de Pitágoras.
 La distancia entre dos vectores es la magnitud de su diferencia:
-```plain text
-d(p, q) = ||p - q||
-```
+$$
+d(p, q) = \lVert p - q \rVert
+$$
 Para p = (10, 20, 30) y q = (13, 24, 30), la diferencia es (-3, -4, 0) y la distancia es √(9 + 16) = 5. Para decidir cuál de varios colores RGB es numéricamente más cercano a una referencia, podemos comparar estas distancias.
 **Límite importante:** la distancia euclidiana en RGB no equivale necesariamente a la diferencia que percibe una persona. Depende también del espacio de color, la iluminación y la visualización. Más adelante estudiaremos espacios como CIELAB y cuándo conviene utilizarlos.
 ## 4. Ejemplo en Python sin dependencias

@@ -10,21 +10,18 @@
 - Distinguir operaciones por elemento del producto matricial.
 ## 1. De la cuadrícula a la matriz
 Una **matriz** es un arreglo rectangular de números. Esta matriz A tiene 2 filas y 3 columnas, así que su tamaño es 2 × 3:
-```plain text
-A = [  0   40   80
-      20   60  100 ]
-```
+$$
+A = \begin{bmatrix} 0 & 40 & 80 \\ 20 & 60 & 100 \end{bmatrix}
+$$
 La entrada de la fila 1 y columna 2 es 100 si empezamos a contar desde cero, como en Python. En matemáticas es frecuente escribir índices desde uno; por eso conviene declarar la convención antes de usar símbolos como Aᵢⱼ.
 Una imagen en escala de grises puede guardarse como una matriz de intensidades. El **tamaño** indica cuántas posiciones hay, no el valor máximo de sus píxeles. A contiene 2 × 3 = 6 intensidades.
 ## 2. Operaciones por elemento
 Dos matrices del mismo tamaño se suman posición por posición. Si B también mide 2 × 3:
-```plain text
-B = [ 10  10  10
-      10  10  10 ]
-
-A + B = [ 10  50   90
-          30  70  110 ]
-```
+$$
+B = \begin{bmatrix} 10 & 10 & 10 \\ 10 & 10 & 10 \end{bmatrix}
+\qquad
+A + B = \begin{bmatrix} 10 & 50 & 90 \\ 30 & 70 & 110 \end{bmatrix}
+$$
 Para aumentar el brillo de la imagen sumamos una constante a cada entrada y después aplicamos recorte si la representación lo exige. Multiplicar A por 2 duplica cada entrada, pero no duplica sus dimensiones.
 Estas son **operaciones por elemento**. El **producto matricial** es una operación diferente, definida solo cuando coinciden las dimensiones internas. Lo estudiaremos en la siguiente clase; escribir A \* B en una biblioteca no siempre significa producto matricial.
 ## 3. Imagen RGB: alto × ancho × canales

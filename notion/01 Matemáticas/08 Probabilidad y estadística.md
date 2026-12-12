@@ -10,27 +10,28 @@
 - Explicar por qué promediar varias tomas reduce el ruido y en qué proporción.
 ## 1. Medir lo mismo varias veces
 Si fotografías una pared gris cinco veces sin mover la cámara, el mismo píxel no siempre tendrá la misma intensidad. Por ejemplo:
-```plain text
+```text
 [100, 102, 98, 101, 99]
 ```
 La pared no cambió: el sensor añade **ruido**. La estadística nos ayuda a resumir esas mediciones y la probabilidad nos ayuda a razonar sobre lo que todavía no hemos medido.
 ## 2. Media, varianza y desviación estándar
 La **media** es la suma dividida entre la cantidad de datos:
-```plain text
-media = (100 + 102 + 98 + 101 + 99) / 5 = 500 / 5 = 100
-```
+$$
+\text{media} = \frac{100 + 102 + 98 + 101 + 99}{5} = \frac{500}{5} = 100
+$$
 La media dice dónde está el centro, pero no cuánto se dispersan los datos. Para eso calculamos cuánto se aleja cada dato de la media, elevamos al cuadrado y promediamos. Esa es la **varianza**:
-```plain text
-desviaciones:  0, 2, −2, 1, −1
-cuadrados:     0, 4, 4, 1, 1      suma = 10
-
-varianza = 10 / 5 = 2
-```
+$$
+\begin{aligned}
+\text{desviaciones} &: \quad 0,\ 2,\ -2,\ 1,\ -1 \\
+\text{cuadrados} &: \quad 0,\ 4,\ 4,\ 1,\ 1 \qquad \text{suma} = 10 \\[4pt]
+\text{varianza} &= \frac{10}{5} = 2
+\end{aligned}
+$$
 La **desviación estándar** es la raíz cuadrada de la varianza: √2 ≈ 1.41. Tiene las mismas unidades que los datos, así que podemos leerla directamente: estas mediciones suelen alejarse alrededor de 1.4 niveles de intensidad de su centro.
 **Dos convenciones.** Si los cinco valores son **todos** los datos que nos interesan, dividimos entre n = 5 (varianza poblacional). Si son una **muestra** para estimar la variabilidad de un proceso más amplio, se divide entre n − 1 = 4, y la varianza muestral es 2.5. La diferencia es importante con pocos datos y casi desaparece con muchos. En Python, `statistics.pvariance` usa n y `statistics.variance` usa n − 1; en NumPy, `np.var` usa n salvo que indiques `ddof=1`.
 ## 3. El histograma de una imagen
 Un **histograma** cuenta cuántas veces aparece cada valor. Para esta imagen de 2 × 4:
-```plain text
+```text
 [[0,   0, 255, 255],
  [0, 128, 255, 255]]
 ```
@@ -45,9 +46,9 @@ Tres reglas básicas:
 La independencia es una suposición fuerte. El ruido de dos píxeles vecinos suele estar correlacionado por cómo se procesa la imagen dentro de la cámara, y las fotos de un mismo conjunto de datos pueden compartir iluminación o fondo. Suponer independencia cuando no la hay es una fuente común de conclusiones demasiado optimistas.
 ## 5. Ruido como variable aleatoria
 Modelamos cada medición como el valor real más un error aleatorio:
-```plain text
-medición = valor_real + ruido
-```
+$$
+\text{medición} = \text{valor real} + \text{ruido}
+$$
 Un modelo muy usado para el ruido es la **distribución normal** o gaussiana, con media 0 y desviación estándar σ. Su gráfica es la conocida campana. Para una normal, aproximadamente:
 - el 68 % de los valores cae a menos de 1σ de la media;
 - el 95 %, a menos de 2σ;
@@ -56,9 +57,9 @@ Si un sensor tiene ruido normal con σ = 10, una lectura que se aleja 35 niveles
 El ruido real no siempre es normal. Con poca luz domina el ruido de disparo, que sigue otra distribución, y la saturación en 255 recorta los valores altos. La normal es un buen primer modelo, no una ley.
 ## 6. Promediar reduce el ruido
 Si tomamos N mediciones **independientes** con la misma desviación estándar σ y las promediamos, la desviación estándar del promedio es:
-```plain text
-σ_promedio = σ / √N
-```
+$$
+\sigma_{\text{promedio}} = \frac{\sigma}{\sqrt{N}}
+$$
 Con 4 tomas el ruido se reduce a la mitad; con 100, a la décima parte. Cada mejora cuesta más: para reducir el ruido a la mitad otra vez, de 4 tomas hay que pasar a 16. Esta idea explica el modo nocturno de muchos teléfonos, que combina varias exposiciones, y también por qué un modelo evaluado en más imágenes da una estimación de exactitud más estable.
 ## 7. Ejemplo con Python
 ```python
